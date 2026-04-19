@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroDiagnóstico Pro</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+<!-- Color barra celular -->
+<meta name="theme-color" content="#1565c0">
+
+<!-- Librería gráficas -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+<h1>⚡ ElectroDiagnóstico</h1>
+<p id="usuarioText">Bienvenido</p>
+</header>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+<div class="card" onclick="mostrar('diag')">🔍 Diagnóstico</div>
+<div class="card" onclick="mostrar('graf')">📊 Análisis</div>
+<div class="card" onclick="mostrar('config')">⚙️ Config</div>
+</div>
+
+<!-- DIAGNOSTICO -->
+<section id="diag" class="pantalla">
+<h2>Evaluación</h2>
+
+<label class="item"><input type="checkbox" value="2"> Uso extensiones</label>
+<label class="item"><input type="checkbox" value="2"> Instalación antigua</label>
+<label class="item"><input type="checkbox" value="3"> Cables dañados</label>
+<label class="item"><input type="checkbox" value="3"> Sin protección</label>
+<label class="item"><input type="checkbox" value="3"> Cortocircuitos</label>
+
+<button onclick="calcular()">Evaluar</button>
+
+<div class="resultado-card">
+<h3 id="nivel"></h3>
+<p id="detalle"></p>
+<ul id="recomendaciones"></ul>
+</div>
+
+</section>
+
+<!-- GRAFICAS -->
+<section id="graf" class="pantalla oculto">
+<h2>Análisis</h2>
+
+<canvas id="lineChart"></canvas>
+<canvas id="pieChart"></canvas>
+
+</section>
+
+<!-- CONFIG -->
+<section id="config" class="pantalla oculto">
+<h2>Configuración</h2>
+
+<input type="text" id="usuario" placeholder="Tu nombre">
+<label><input type="checkbox" id="modoPro"> Activar recomendaciones inteligentes</label>
+
+<button onclick="guardarConfig()">Guardar</button>
+
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+<!-- SERVICE WORKER (LO QUE LA HACE APP REAL) -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+    .then(() => console.log("Service Worker activado"))
+    .catch(err => console.log("Error:", err));
+}
+</script>
+
+</body>
+</html>
